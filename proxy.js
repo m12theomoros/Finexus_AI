@@ -8,7 +8,7 @@ const isProtectedRoute = createRouteMatcher([
   "/transaction(.*)",
 ]);
 
-// Create Arcjet middleware
+// Create Arcjet proxy
 const aj = arcjet({
   key: process.env.ARCJET_KEY,
   // characteristics: ["userId"], // Track based on Clerk userId
@@ -28,7 +28,7 @@ const aj = arcjet({
   ],
 });
 
-// Create base Clerk middleware
+// Create base Clerk proxy
 const clerk = clerkMiddleware(async (auth, req) => {
   const { userId } = await auth();
 
@@ -40,7 +40,7 @@ const clerk = clerkMiddleware(async (auth, req) => {
   return NextResponse.next();
 });
 
-// Chain middlewares - ArcJet runs first, then Clerk
+// Chain proxies - ArcJet runs first, then Clerk
 export default createMiddleware(aj, clerk);
 
 export const config = {
