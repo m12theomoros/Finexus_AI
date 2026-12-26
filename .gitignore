@@ -40,5 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# VS Code settings folder (ignore .vscode folder to avoid committing local IDE configuration)
+# prisma generated client
+/lib/generated/prisma
+
+# editor and local tool files
 .vscode/
+/.freebuff/
